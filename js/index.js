@@ -4,8 +4,13 @@ import { api } from "../../scripts/api.js";
 const SITE_BASE = "https://thetacursed.github.io/Anima-Style-Explorer";
 const CACHE_KEY = "anima_v3";
 const CACHE_TTL = 86_400_000;
+const EXT_BASE = import.meta.url.substring(0, import.meta.url.lastIndexOf("/") + 1);
 
 function thumbUrl(artist) {
+    const isOnline = localStorage.getItem("anima_online") === "true";
+    if (!isOnline) {
+        return `/anima/images/${artist.p}/${artist.id}.webp`;
+    }
     return `${SITE_BASE}/images/${artist.p}/${artist.id}.webp`;
 }
 
@@ -113,7 +118,7 @@ function injectCSS() {
 
 #anima-browser .hdr { display:flex; align-items:center; gap:8px; padding:11px 14px; border-bottom:1px solid #16161e; flex-shrink:0; }
 #anima-browser .hdr-title { font-size:13px; font-weight:600; color:#c0c0d0; letter-spacing:.02em; white-space:nowrap; }
-#anima-browser .hdr-pill { background:#141420; border:1px solid #28283a; color:#a0a0c0; font-size:9.5px; font-family:'JetBrains Mono',monospace; padding:2px 7px; border-radius:20px; }
+#anima-browser .hdr-pill { background:#141420; border:1px solid #1e1e30; color:#707090; font-size:9.5px; font-family:'JetBrains Mono',monospace; padding:2px 7px; border-radius:20px; }
 #anima-browser .hdr-gap { flex:1; }
 #anima-browser .search-wrap { position:relative; flex:1; max-width:300px; }
 #anima-browser .search-icon { position:absolute; left:9px; top:50%; transform:translateY(-50%); color:#2e2e42; font-size:11px; pointer-events:none; font-style:normal; font-family:'JetBrains Mono',monospace; }
@@ -128,13 +133,17 @@ function injectCSS() {
 
 #anima-browser .cycle-bar { display:flex; align-items:center; gap:8px; padding:7px 14px; border-bottom:1px solid #13131a; background:#0d0d12; flex-shrink:0; }
 #anima-browser .cycle-label { font-size:10.5px; color:#c0c0d0; font-family:'JetBrains Mono',monospace; white-space:nowrap; }
-.anima-play-btn { display:flex; align-items:center; gap:5px; padding:5px 14px; border-radius:6px; cursor:pointer; font-family:'Inter',sans-serif; font-size:11px; font-weight:600; border:1px solid #1e3020; background:#121a12; color:#507050; transition:all .15s; white-space:nowrap; }
+.anima-play-btn { display:flex; align-items:center; gap:5px; padding:5px 14px; border-radius:6px; cursor:pointer; font-family:'Inter',sans-serif; font-size:11px; font-weight:600; border:1px solid #1e3020; background:#121a12; color:#70a070; transition:all .15s; white-space:nowrap; }
 .anima-play-btn:hover { background:#162016; border-color:#2a4030; color:#90c090; }
 .anima-play-btn.running { background:#1e1010; border-color:#4a2020; color:#a05060; }
 .anima-cycle-status { font-size:10.5px; color:#a0a0bc; font-family:'JetBrains Mono',monospace; }
 .anima-cycle-status.active { color:#a0c0a0; }
 #anima-browser .cycle-gap { flex:1; }
-#anima-browser .cycle-hint { font-size:10px; color:#9090b0; font-family:'JetBrains Mono',monospace; }
+#anima-browser .cycle-search { position:relative; width:220px; margin-left:12px; }
+#anima-browser .cycle-search i { position:absolute; left:8px; top:50%; transform:translateY(-50%); color:#2e2e42; font-size:10px; font-family:'JetBrains Mono',monospace; font-style:normal; pointer-events:none; }
+#anima-browser .cycle-search input { width:100%; padding:5px 8px 5px 22px; background:#0a0a0f; border:1px solid #1a1a24; border-radius:6px; color:#a0a0bc; font-size:11px; font-family:'JetBrains Mono',monospace; outline:none; transition:border-color .15s; }
+#anima-browser .cycle-search input:focus { border-color:#343450; }
+#anima-browser .cycle-hint { font-size:9.5px; color:#505070; font-family:'JetBrains Mono',monospace; opacity:0.6; }
 
 #anima-browser .body { flex:1; overflow-y:auto; padding:12px; scrollbar-width:thin; scrollbar-color:#1c1c28 transparent; }
 #anima-browser .body::-webkit-scrollbar { width:5px; }
@@ -143,6 +152,24 @@ function injectCSS() {
 .anima-grid { }
 .anima-chunk { display:grid; grid-template-columns:repeat(auto-fill,minmax(142px,1fr)); gap:7px; width:100%; contain:content; }
 .anima-empty { grid-column:1/-1; display:flex; flex-direction:column; align-items:center; gap:10px; padding:60px; color:#222230; font-size:12px; }
+#anima-browser .hdr-btn:hover { background:#1e1e2c; color:#fff; border-color:#4a4a6a; }
+#anima-browser .hdr-btn-txt { background:#151525; border:1px solid #2a2a40; color:#8080a0; font-family:'Inter',sans-serif; font-size:10px; font-weight:600; padding:6px 12px; border-radius:6px; cursor:pointer; transition:all .15s; margin-right:4px; }
+#anima-browser .hdr-btn-txt:hover { background:#1c1c30; border-color:#4a4a6a; color:#c0c0e0; }
+#anima-browser .hdr-btn-txt.disabled { opacity:0.5; pointer-events:none; }
+
+.hdr-toggle-wrap { display:flex; align-items:center; gap:6px; margin-right:8px; }
+.hdr-toggle-label { font-size:9px; font-weight:600; color:#505070; text-transform:lowercase; letter-spacing:0.3px; opacity:0.7; }
+.hdr-toggle-hint { font-size:8px; color:#404050; font-family:'JetBrains Mono',monospace; opacity:0.5; }
+
+.hdr-switch { position:relative; display:inline-block; width:28px; height:16px; }
+.hdr-switch input { opacity:0; width:0; height:0; }
+.hdr-slider { position:absolute; cursor:pointer; inset:0; background-color:#141420; transition:.2s; border-radius:34px; border:1px solid #22223a; }
+.hdr-slider:before { position:absolute; content:""; height:10px; width:10px; left:2px; bottom:2px; background-color:#3a3a55; transition:.2s; border-radius:50%; }
+input:checked + .hdr-slider { background-color:#1e1e35; border-color:#3a3a5a; }
+input:checked + .hdr-slider:before { transform:translateX(12px); background-color:#8080ff; box-shadow:0 0 8px #5050ff80; }
+
+.hdr-data-btns { display:flex; align-items:center; gap:6px; margin-left:12px; border-left:1px solid #1a1a24; padding-left:12px; }
+
 .anima-spinner { width:24px; height:24px; border:2px solid #181824; border-top-color:#363650; border-radius:50%; animation:anima-spin .6s linear infinite; }
 @keyframes anima-spin { to { transform:rotate(360deg); } }
 
@@ -275,20 +302,28 @@ const Browser = (() => {
             <div class="backdrop"></div>
             <div class="window">
                 <div class="hdr">
-                    <span class="hdr-title">Anima Style Explorer</span>
-                    <span class="hdr-pill">original work by <b style="color:#d0d0e0">ThetaCursed</b> (<a href="https://github.com/ThetaCursed/Anima-Style-Explorer" target="_blank" style="color:#a0a0ff;text-decoration:none">github</a>)</span>
-                    <span class="hdr-pill" style="border-color:#30304a;background:#1a1a2a">node by <a href="https://github.com/fulletLab" target="_blank" style="color:#d0d0e0;text-decoration:none;font-weight:600">fulletLab</a></span>
-                    <div class="hdr-gap"></div>
-                    <div class="search-wrap">
-                        <i class="search-icon">@</i>
-                        <input class="search-input" type="text" placeholder="Search artist..." autocomplete="off" spellcheck="false"/>
-                    </div>
-                    <select class="hdr-select">
+                    <span class="hdr-title" style="margin-right:4px">Anima Style Explorer</span>
+                    <span class="hdr-pill">original by <a href="https://github.com/ThetaCursed/Anima-Style-Explorer" target="_blank" style="color:#a0a0ff;text-decoration:none;font-weight:600">ThetaCursed</a></span>
+                    <span class="hdr-pill">node by <a href="https://github.com/fulletLab" target="_blank" style="color:#d0d0e0;text-decoration:none;font-weight:600">fulletLab</a></span>
+                    <select class="hdr-select" style="margin-left:8px">
                         <option value="works">Popularity</option>
                         <option value="name">A – Z</option>
                     </select>
-                    <button class="hdr-btn" id="anima-refresh" title="Refresh">&#8635;</button>
-                    <button class="hdr-close" title="Close">&#10005;</button>
+                    <div class="hdr-gap"></div>
+                    <div class="hdr-data-btns">
+                        <button class="hdr-btn-txt" id="anima-update-styles">Update Styles</button>
+                        <div class="hdr-toggle-wrap" title="Toggle between local images and original web images">
+                            <span class="hdr-toggle-label">uploader</span>
+                            <label class="hdr-switch">
+                                <input type="checkbox" id="anima-online-toggle"/>
+                                <span class="hdr-slider"></span>
+                            </label>
+                            <span class="hdr-toggle-hint">(with internet)</span>
+                        </div>
+                        <button class="hdr-btn-txt" id="anima-dl-images">Download Previews</button>
+                        <button class="hdr-btn" id="anima-refresh" title="Refresh Styles">&#8635;</button>
+                    </div>
+                    <button class="hdr-close" title="Close" style="margin-left:8px">&#10005;</button>
                 </div>
                 <div class="cycle-bar">
                     <span class="cycle-label">Auto Cycle</span>
@@ -297,6 +332,10 @@ const Browser = (() => {
                         <span class="btn-lbl">Play</span>
                     </button>
                     <span class="anima-cycle-status" id="anima-cycle-status">stopped</span>
+                    <div class="cycle-search">
+                        <i>@</i>
+                        <input type="text" placeholder="Search 5,000+ artists..." autocomplete="off" spellcheck="false"/>
+                    </div>
                     <div class="cycle-gap"></div>
                     <span class="cycle-hint">generates one image per style, loops until stopped</span>
                 </div>
@@ -318,17 +357,89 @@ const Browser = (() => {
         grid = el.querySelector("#anima-grid");
         countEl = el.querySelector("#anima-count");
 
+        const onlineToggle = el.querySelector("#anima-online-toggle");
+        onlineToggle.checked = localStorage.getItem("anima_online") === "true";
+        onlineToggle.addEventListener("change", e => {
+            localStorage.setItem("anima_online", e.target.checked);
+            _render();
+        });
+
+        const dlBtn = el.querySelector("#anima-dl-images");
+        dlBtn.addEventListener("click", async () => {
+            if (dlBtn.classList.contains("disabled")) return;
+            try {
+                const r = await api.fetchApi("/anima/download_images", { method: "POST" });
+                const res = await r.json();
+                if (res.success) _pollDownload();
+                else alert("Download already in progress or failed to start.");
+            } catch (err) { }
+        });
+
+        async function _pollDownload() {
+            dlBtn.classList.add("disabled");
+            const r = await api.fetchApi("/anima/download_status");
+            const s = await r.json();
+            if (s.active) {
+                dlBtn.textContent = `Downloading ${s.done}/${s.total}...`;
+                setTimeout(_pollDownload, 1000);
+            } else {
+                dlBtn.textContent = "Download Complete!";
+                dlBtn.classList.remove("disabled");
+                setTimeout(() => { dlBtn.textContent = "Download Previews (~25MB)"; }, 3000);
+                _render();
+            }
+        }
+
         el.querySelector(".backdrop").addEventListener("click", close);
         el.querySelector(".hdr-close").addEventListener("click", close);
         document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
-        el.querySelector("#anima-refresh").addEventListener("click", () => { Data.reset(); _render(); });
+
+        el.querySelector("#anima-refresh").addEventListener("click", async (e) => {
+            const btn = e.currentTarget;
+            const oldHtml = btn.innerHTML;
+            btn.innerHTML = `<div class="anima-spinner" style="width:14px;height:14px;border-width:2px"></div>`;
+            btn.style.pointerEvents = "none";
+            try {
+                const resp = await api.fetchApi("/anima/update", { method: "POST" });
+                const res = await resp.json();
+                if (res.success) {
+                    Data.reset();
+                    _render();
+                }
+            } catch (err) { }
+            btn.innerHTML = oldHtml;
+            btn.style.pointerEvents = "auto";
+        });
         let searchTo;
-        el.querySelector(".search-input").addEventListener("input", e => {
+        el.querySelector(".cycle-search input").addEventListener("input", e => {
             clearTimeout(searchTo);
             searchTo = setTimeout(() => {
                 filter = e.target.value.replace(/^@/, "");
                 _render();
             }, 150);
+        });
+
+        const updateBtn = el.querySelector("#anima-update-styles");
+        updateBtn.addEventListener("click", async () => {
+            if (updateBtn.classList.contains("disabled")) return;
+            const oldHtml = updateBtn.innerHTML;
+            updateBtn.innerHTML = `Updating...`;
+            updateBtn.classList.add("disabled");
+            try {
+                const resp = await api.fetchApi("/anima/update", { method: "POST" });
+                const res = await resp.json();
+                if (res.success) {
+                    Data.reset();
+                    _render();
+                    updateBtn.innerHTML = "Success!";
+                } else {
+                    updateBtn.innerHTML = "Failed!";
+                }
+            } catch (err) { updateBtn.innerHTML = "Error!"; }
+            setTimeout(() => {
+                updateBtn.innerHTML = "Update Styles";
+                updateBtn.classList.remove("disabled");
+            }, 2000);
         });
         el.querySelector(".hdr-select").addEventListener("change", e => { sort = e.target.value; _render(); });
 
@@ -382,10 +493,11 @@ const Browser = (() => {
         const card = document.createElement("div");
         card.className = "anima-card";
         card.dataset.tag = a.tag;
+        const url = thumbUrl(a);
         card.innerHTML = `
             <div class="anima-card-img" data-init="${(a.tag[0] || "?").toUpperCase()}">
-                <img loading="lazy" src="${thumbUrl(a)}" alt="${a.tag}"
-                     onerror="this.parentElement.classList.add('no-img');this.remove()"/>
+                <img loading="lazy" src="${url}" alt="${a.tag}"
+                     onerror="this.style.display='none';this.parentElement.classList.add('no-img')"/>
                 <div class="anima-card-overlay">
                     <button class="anima-card-pick">Apply</button>
                 </div>
@@ -395,6 +507,14 @@ const Browser = (() => {
                 ${a.works ? `<span class="anima-card-works">${Number(a.works).toLocaleString()} works</span>` : ""}
             </div>
         `;
+
+        card.addEventListener("mouseenter", () => {
+            const img = card.querySelector("img");
+            if (img && (!img.complete || img.naturalWidth === 0)) {
+                img.src = url + "?t=" + Date.now();
+            }
+        }, { once: true });
+
         const pick = () => { onPick?.(a); highlight(a.tag); };
         card.querySelector(".anima-card-pick").addEventListener("click", e => { e.stopPropagation(); pick(); });
         card.addEventListener("click", pick);
@@ -411,7 +531,7 @@ const Browser = (() => {
         _build();
         onPick = cb;
         el.classList.remove("hidden");
-        el.querySelector(".search-input").focus();
+        el.querySelector(".cycle-search input").focus();
         _render();
     }
 
@@ -477,7 +597,7 @@ const AutoCycle = (() => {
         if (node._currentTag === a.tag) a = await Data.random();
         _manualNext = a;
         applyStyle(node, a);
-        if (_running && (app.ui.lastQueueSize || 0) === 0) _next();
+        if ((app.ui.lastQueueSize || 0) === 0) _next();
     }
 
     return { toggle, stop, inject, get running() { return _running; } };
@@ -534,6 +654,7 @@ app.registerExtension({
                     }
                 }).catch(err => { });
             });
+
 
             if (!document.getElementById("anima-badge")) {
                 const badge = document.createElement("div");

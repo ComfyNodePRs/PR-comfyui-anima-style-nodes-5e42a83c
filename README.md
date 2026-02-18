@@ -74,6 +74,10 @@ Instantly injects a random artist into your prompt — useful for exploration an
 Automatically queues generations while cycling artists one by one.
 Great for discovering new styles hands-free.
 
+### Update Styles
+
+The node includes a built-in database of 5,000+ artists. You can manually refresh this data by clicking the **Update Styles** button on the node or the refresh icon in the Browser. This avoids automatic downloads on startup.
+
 ---
 
 ## Credits
