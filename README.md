@@ -76,16 +76,12 @@ Great for discovering new styles hands-free.
 
 ---
 
-## Dataset & Credits
+## Credits
 
-Artist tags and reference images are derived from the public style listings at:
-
+Style explorer and dataset concept by @ThetaCursed
 https://thetacursed.github.io/Anima-Style-Explorer
 
 All credit for the organization, tagging, and visual references belongs to its original creator.
-
-This node runs fully offline and does not access the website.
-
 If the original author requests any modification or removal of dataset content, it will be respected.
 
 ---
