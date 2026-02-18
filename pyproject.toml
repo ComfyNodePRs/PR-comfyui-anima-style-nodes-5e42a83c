@@ -4,12 +4,12 @@ description = "A quality-of-life node for ComfyUI that adds artist and style bro
 version = "1.0.0"
 license = {text = "MIT"}
 dependencies = ["aiohttp"]
-authors = [{ name = "fulletLab" }]
+authors = [{ name = "fulletlab" }]
 
 [project.urls]
-Repository = "https://github.com/fulletLab/comfyui-anima-style-nodes"
+Repository = "https://github.com/fulletlab/comfyui-anima-style-nodes"
 
 [tool.comfy]
-PublisherId = "fulletLab"
+PublisherId = "fulletlab"
 DisplayName = "Anima Style Explorer"
 Icon = ""
