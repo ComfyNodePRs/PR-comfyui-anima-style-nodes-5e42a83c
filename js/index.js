@@ -161,10 +161,11 @@ function injectCSS() {
 .hdr-toggle-label { font-size:9px; font-weight:600; color:#505070; text-transform:lowercase; letter-spacing:0.3px; opacity:0.7; }
 .hdr-toggle-hint { font-size:8px; color:#404050; font-family:'JetBrains Mono',monospace; opacity:0.5; }
 
-.hdr-switch { position:relative; display:inline-block; width:28px; height:16px; }
+.hdr-switch { position:relative; display:inline-block; width:30px; height:18px; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
 .hdr-switch input { opacity:0; width:0; height:0; }
 .hdr-slider { position:absolute; cursor:pointer; inset:0; background-color:#141420; transition:.2s; border-radius:34px; border:1px solid #22223a; }
 .hdr-slider:before { position:absolute; content:""; height:10px; width:10px; left:2px; bottom:2px; background-color:#3a3a55; transition:.2s; border-radius:50%; }
+.hdr-switch:hover { transform: scale(1.15); }
 input:checked + .hdr-slider { background-color:#1e1e35; border-color:#3a3a5a; }
 input:checked + .hdr-slider:before { transform:translateX(12px); background-color:#8080ff; box-shadow:0 0 8px #5050ff80; }
 
@@ -313,12 +314,12 @@ const Browser = (() => {
                     <div class="hdr-data-btns">
                         <button class="hdr-btn-txt" id="anima-update-styles">Update Styles</button>
                         <div class="hdr-toggle-wrap" title="Toggle between local images and original web images">
-                            <span class="hdr-toggle-label">uploader</span>
+                            <span class="hdr-toggle-label">view imagenes</span>
                             <label class="hdr-switch">
                                 <input type="checkbox" id="anima-online-toggle"/>
                                 <span class="hdr-slider"></span>
                             </label>
-                            <span class="hdr-toggle-hint">(with internet)</span>
+                            <span class="hdr-toggle-hint" style="color: #8080ff; opacity: 0.9; font-weight: 500;">(with internet)</span>
                         </div>
                         <button class="hdr-btn-txt" id="anima-dl-images">Download Previews</button>
                         <button class="hdr-btn" id="anima-refresh" title="Refresh Styles">&#8635;</button>
