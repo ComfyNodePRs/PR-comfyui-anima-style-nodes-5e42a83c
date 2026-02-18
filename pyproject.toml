@@ -12,4 +12,4 @@ Repository = "https://github.com/fulletlab/comfyui-anima-style-nodes"
 [tool.comfy]
 PublisherId = "fulletlab"
 DisplayName = "Anima Style Explorer"
-Icon = ""
+Icon = "https://raw.githubusercontent.com/fulletlab/comfyui-anima-style-nodes/main/assets/banner.jpg"
