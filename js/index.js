@@ -157,9 +157,9 @@ function injectCSS() {
 #anima-browser .hdr-btn-txt:hover { background:#1c1c30; border-color:#4a4a6a; color:#c0c0e0; }
 #anima-browser .hdr-btn-txt.disabled { opacity:0.5; pointer-events:none; }
 
-.hdr-toggle-wrap { display:flex; align-items:center; gap:6px; margin-right:8px; }
-.hdr-toggle-label { font-size:9px; font-weight:600; color:#505070; text-transform:lowercase; letter-spacing:0.3px; opacity:0.7; }
-.hdr-toggle-hint { font-size:8px; color:#404050; font-family:'JetBrains Mono',monospace; opacity:0.5; }
+.hdr-toggle-wrap { display:flex; align-items:center; gap:8px; margin-right:8px; background: #0f0f16; padding: 4px 10px; border-radius: 8px; border: 1px solid #1a1a24; }
+.hdr-toggle-label { font-size:10.5px; font-weight:600; color:#8080a0; text-transform:lowercase; letter-spacing:0.2px; background: #1a1a2c; padding: 3px 8px; border-radius: 5px; border: 1px solid #2a2a40; margin-right: 4px; }
+.hdr-toggle-hint { font-size:9.5px; color:#404050; font-family:'JetBrains Mono',monospace; margin-left: 4px; }
 
 .hdr-switch { position:relative; display:inline-block; width:30px; height:18px; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
 .hdr-switch input { opacity:0; width:0; height:0; }

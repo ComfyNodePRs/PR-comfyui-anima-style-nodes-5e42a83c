@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-anima-style-nodes"
+description = "A quality-of-life node for ComfyUI that adds artist and style browsing, visual selection, and prompt autocomplete."
+version = "1.0.0"
+license = "MIT"
+dependencies = ["aiohttp"]
+authors = [{ name = "fulletLab" }]
+
+[project.urls]
+Repository = "https://github.com/fulletLab/comfyui-anima-style-nodes"
+
+[tool.comfy]
+PublisherId = "fulletLab"
+DisplayName = "Anima Style Explorer"
+Icon = ""
