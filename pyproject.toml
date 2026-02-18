@@ -2,7 +2,7 @@
 name = "comfyui-anima-style-nodes"
 description = "A quality-of-life node for ComfyUI that adds artist and style browsing, visual selection, and prompt autocomplete."
 version = "1.0.0"
-license = "MIT"
+license = {text = "MIT"}
 dependencies = ["aiohttp"]
 authors = [{ name = "fulletLab" }]
 
