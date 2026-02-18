@@ -6,3 +6,5 @@ Thumbs.db
 *.log
 .env
 update_styles.py
+node.zip
+js/images/

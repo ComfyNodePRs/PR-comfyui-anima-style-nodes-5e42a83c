@@ -1,5 +1,5 @@
-# Anima Style Explorer — ComfyUI Node
-
+# Anima Style Explorer (Anima-2b)
+![Anima Style Explorer](assets/banner.jpg)
 A quality-of-life node for ComfyUI that adds artist and style browsing, visual selection, and prompt autocomplete directly inside the workflow.
 
 > This is an independent community tool.
